@@ -1,0 +1,30 @@
+.root {
+    -fx-background-image: url("../images/background_img/aboutUIground.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+.label {
+  -fx-font-family: "Arial", sans-serif;
+  
+}
+
+/* Common button style */
+.button {
+    -fx-background-color: #4357D5; /* Dark grayish-purple */
+    -fx-text-fill: #FFFFFF; /* White text */
+    -fx-font-size: 18px;
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-background-radius: 5px; /* Rounded corners */
+    
+     /* Padding */
+}
+
+.button:hover {
+    -fx-background-color: #333333; /* Lighter gray on hover */
+}
+
+.button:pressed {
+    -fx-background-color: #4357D5; /* Original color when pressed */
+}
+

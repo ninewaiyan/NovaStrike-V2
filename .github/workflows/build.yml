@@ -1,0 +1,82 @@
+name: Build NovaStrike
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux package
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot dpkg-dev
+
+      - name: Check Linux helper scripts
+        run: bash -n packaging/linux/ensure-audio.sh packaging/linux/run.sh packaging/linux/install.sh
+
+      - name: Build portable app image
+        run: mvn -B -DskipTests verify -Ppackage-app-image
+
+      - name: Keep app image
+        run: |
+          mkdir -p artifacts
+          cp -r target/dist/NovaStrike artifacts/NovaStrike-linux-app
+
+      - name: Build Debian package
+        run: mvn -B -DskipTests verify -Ppackage-linux
+
+      - name: Collect artifacts
+        run: |
+          cp target/dist/*.deb artifacts/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaStrike-linux
+          path: artifacts/
+
+  windows:
+    name: Windows package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Install WiX Toolset
+        run: choco install wixtoolset --version=3.14.1 -y --no-progress
+
+      - name: Build EXE installer
+        run: mvn -B -DskipTests verify -Ppackage-windows-exe
+
+      - name: Keep EXE installer
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Copy-Item target\dist\*.exe artifacts\
+
+      - name: Build MSI installer
+        run: mvn -B -DskipTests verify -Ppackage-windows
+
+      - name: Collect MSI installer
+        run: Copy-Item target\dist\*.msi artifacts\
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaStrike-windows
+          path: artifacts/
