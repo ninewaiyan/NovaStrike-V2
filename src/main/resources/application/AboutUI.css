@@ -59,12 +59,6 @@
     -fx-text-fill: #d9e4ff;
 }
 
-.email {
-    -fx-font-family: "Arial", sans-serif;
-    -fx-font-size: 14px;
-    -fx-text-fill: #72c8f4;
-}
-
 .button {
     -fx-font-family: "Space Age", sans-serif;
     -fx-text-fill: #ffffff;

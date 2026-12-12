@@ -49,13 +49,6 @@
       <Label layoutX="92.0" layoutY="410.0" prefWidth="616.0" styleClass="credit" text="Credit: Almas Baimagambetov — youtube.com/@AlmasB0" wrapText="true" />
       <Label layoutX="92.0" layoutY="438.0" prefWidth="616.0" styleClass="credit" text="Special thanks: Mr. Min Thu Kyaw, Mrs. Khaing Shwe Win, Mrs. Chit Hsu Hlaing, and the Galaxy Shooter team." wrapText="true" />
 
-      <ImageView fitHeight="34.0" fitWidth="42.0" layoutX="236.0" layoutY="536.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/logo/contact.png" />
-         </image>
-      </ImageView>
-      <Label layoutX="284.0" layoutY="540.0" prefWidth="360.0" styleClass="email" text="novastrikegamedevelopment@gmail.com" />
-
       <Button layoutX="24.0" layoutY="542.0" mnemonicParsing="false" onAction="#processBack" prefHeight="38.0" prefWidth="110.0" styleClass="backDesign" text="Back" />
    </children>
 </AnchorPane>
