@@ -60,7 +60,7 @@ jobs:
           cache: maven
 
       - name: Install WiX Toolset
-        run: choco install wixtoolset --version=3.14.1 -y --no-progress
+        run: choco install wixtoolset --version=3.14.1 -y --no-progress --allow-downgrade
 
       - name: Build EXE installer
         run: mvn -B -DskipTests verify -Ppackage-windows-exe
