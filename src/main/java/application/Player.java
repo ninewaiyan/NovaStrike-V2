@@ -21,52 +21,52 @@ public class Player extends ImageView {
     }
     
     public void moveUpperLeft() {
-    	setRotate(315);
+    	face(315);
     	if (getTranslateX() > 0) {
-            setTranslateX(getTranslateX() - speed);
+            setTranslateX(getTranslateX() - step());
             
         }
     	
     	 if (getTranslateY() > 0) {
-             setTranslateY(getTranslateY() - speed);
+             setTranslateY(getTranslateY() - step());
          }
     	
     
     }
     
     public void moveUnderLeft() {
-    	setRotate(225);
+    	face(225);
     	if (getTranslateX() > 0) {
-            setTranslateX(getTranslateX() - speed);
+            setTranslateX(getTranslateX() - step());
             
         }
     	if (getTranslateY() + getFitHeight() < GamePanel.SCREEN_HEIGHT + 60) {
-            setTranslateY(getTranslateY() + speed);
+            setTranslateY(getTranslateY() + step());
         }
     	
     	
     }
     
     public void moveUpperRight() {
-    	setRotate(45);
+    	face(45);
     	 if (getTranslateX() + getFitWidth() < GamePanel.SCREEN_WIDTH) {
-             setTranslateX(getTranslateX() + speed);
+             setTranslateX(getTranslateX() + step());
          }
     	 
     	 if (getTranslateY() > 0) {
-             setTranslateY(getTranslateY() - speed);
+             setTranslateY(getTranslateY() - step());
          }
     	
     }
     
     public void moveUnderRight() {
-    	setRotate(135);
+    	face(135);
     	
     	if (getTranslateX() + getFitWidth() < GamePanel.SCREEN_WIDTH) {
-            setTranslateX(getTranslateX() + speed);
+            setTranslateX(getTranslateX() + step());
         }
     	if (getTranslateY() + getFitHeight() < GamePanel.SCREEN_HEIGHT + 60) {
-            setTranslateY(getTranslateY() + speed);
+            setTranslateY(getTranslateY() + step());
         }
     	
     }
@@ -74,10 +74,10 @@ public class Player extends ImageView {
    
 
     public void moveLeft() {
-    	setRotate(270); // Set rotation to face left
+    	face(270); // Set rotation to face left
     
     	if (getTranslateX() > 0) {
-            setTranslateX(getTranslateX() - speed);
+            setTranslateX(getTranslateX() - step());
             
         }
     	
@@ -86,25 +86,36 @@ public class Player extends ImageView {
 
     public void moveRight() {
        
-        setRotate(90); // Set rotation to face right
+        face(90); // Set rotation to face right
         if (getTranslateX() + getFitWidth() < GamePanel.SCREEN_WIDTH) {
-            setTranslateX(getTranslateX() + speed);
+            setTranslateX(getTranslateX() + step());
         }
     }
 
     public void moveUp() {
       
-        setRotate(0); // Set rotation to face up
+        face(0); // Set rotation to face up
         if (getTranslateY() > 0) {
-            setTranslateY(getTranslateY() - speed);
+            setTranslateY(getTranslateY() - step());
         }
     }
 
     public void moveDown() {
        
-        setRotate(180); // Set rotation to face down
+        face(180); // Set rotation to face down
         if (getTranslateY() + getFitHeight() < GamePanel.SCREEN_HEIGHT + 60) {
-            setTranslateY(getTranslateY() + speed);
+            setTranslateY(getTranslateY() + step());
+        }
+    }
+
+
+    private double step() {
+        return speed * GameObject.deltaScale;
+    }
+
+    private void face(double angle) {
+        if (getRotate() != angle) {
+            setRotate(angle);
         }
     }
 

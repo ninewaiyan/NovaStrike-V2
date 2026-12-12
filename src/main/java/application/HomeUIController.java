@@ -109,25 +109,21 @@ public class HomeUIController implements Initializable {
 			scene.setOnKeyPressed(e -> gamePanel.handleKeyPressed(e.getCode()));
 			scene.setOnKeyReleased(e -> gamePanel.handleKeyReleased(e.getCode()));
 
-			// Set background image
+			// Set background image. Decode it at screen resolution up front so the
+			// renderer never has to down-scale a huge source image every frame.
 			Image backgroundImage;
 			if(MenuController.selectMap == null) {
-				 backgroundImage = new Image(Resources.stream("../images/background_img/panel_bg3.jpg"));
+				 backgroundImage = new Image(Resources.stream("../images/background_img/panel_bg3.jpg"),
+						 GamePanel.SCREEN_WIDTH, GamePanel.SCREEN_HEIGHT, true, true);
 			}else {
-				backgroundImage = new Image(Resources.stream(MenuController.selectMap));
+				backgroundImage = new Image(Resources.stream(MenuController.selectMap),
+						GamePanel.SCREEN_WIDTH, GamePanel.SCREEN_HEIGHT, true, true);
 			}
 			
-//			if (backgroundImage != null) {
-//				BackgroundImage backgroundImg = new BackgroundImage(backgroundImage, null, null, null, null);
-//				
-//				Background background = new Background(backgroundImg);
-//			
-//				root.setBackground(background);
-//			}
-			
 			if (backgroundImage != null) {
-			    // Create the BackgroundSize with the desired width and height
-			    BackgroundSize backgroundSize = new BackgroundSize(GamePanel.SCREEN_WIDTH, GamePanel.SCREEN_HEIGHT, true, true, true, true);
+			    // Cover the region, preserving aspect ratio (no per-frame scaling math).
+			    BackgroundSize backgroundSize = new BackgroundSize(
+			        BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
 			    
 			    // Create the BackgroundImage
 			    BackgroundImage backgroundImg = new BackgroundImage(
@@ -216,17 +212,14 @@ public class HomeUIController implements Initializable {
 			scene.setOnKeyPressed(e -> peacePanel.handleKeyPressed(e.getCode()));
 			scene.setOnKeyReleased(e -> peacePanel.handleKeyReleased(e.getCode()));
 
-			// Set background image
-			Image backgroundImage = new Image(Resources.stream("../images/mapImg/ground.jpg"));
-			if (backgroundImage != null) {
-				BackgroundImage backgroundImg = new BackgroundImage(backgroundImage, null, null, null, null);
-				Background background = new Background(backgroundImg);
-				root.setBackground(background);
-			}
+			// Set background image, decoded at screen resolution up front.
+			Image backgroundImage = new Image(Resources.stream("../images/mapImg/ground.jpg"),
+					PeacePanel.SCREEN_WIDTH, PeacePanel.SCREEN_HEIGHT, true, true);
 			
 			if (backgroundImage != null) {
-			    // Create the BackgroundSize with the desired width and height
-			    BackgroundSize backgroundSize = new BackgroundSize(PeacePanel.SCREEN_WIDTH, PeacePanel.SCREEN_HEIGHT, true, true, true, true);
+			    // Cover the region, preserving aspect ratio.
+			    BackgroundSize backgroundSize = new BackgroundSize(
+			        BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
 			    
 			    // Create the BackgroundImage
 			    BackgroundImage backgroundImg = new BackgroundImage(

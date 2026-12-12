@@ -1,0 +1,89 @@
+.hud-card {
+    -fx-background-color: linear-gradient(to bottom right, rgba(10, 16, 40, 0.72), rgba(10, 16, 40, 0.5));
+    -fx-background-radius: 14px;
+    -fx-border-color: rgba(110, 150, 255, 0.45);
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(40, 80, 200, 0.35), 16, 0.2, 0, 4);
+}
+
+.hud-title {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.85);
+}
+
+.hud-value {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 24px;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(86, 138, 255, 0.6), 8, 0.2, 0, 0);
+}
+
+.hud-value-small {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: #dfe8ff;
+}
+
+.hud-clock {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: #ffffff;
+}
+
+.hud-badge {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 11px;
+    -fx-text-fill: #cfe0ff;
+    -fx-padding: 6px 14px 6px 14px;
+    -fx-background-color: rgba(10, 16, 40, 0.6);
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(110, 150, 255, 0.4);
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+}
+
+.hud-hp > .track {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-radius: 6px;
+}
+
+.hud-hp > .bar {
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+}
+
+.pause-overlay {
+    -fx-background-color: rgba(3, 6, 18, 0.72);
+}
+
+.pause-title {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 54px;
+    -fx-text-fill: #eaf1ff;
+    -fx-effect: dropshadow(gaussian, rgba(86, 138, 255, 0.9), 30, 0.4, 0, 0);
+}
+
+.pause-hint {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(150, 190, 255, 0.9);
+}
+
+/* Teleport pad pair labels */
+.portal-tag-a {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #7fe9ff;
+    -fx-effect: dropshadow(gaussian, rgba(80, 220, 255, 0.85), 8, 0.2, 0, 0);
+}
+
+.portal-tag-b {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #ff8fe6;
+    -fx-effect: dropshadow(gaussian, rgba(255, 120, 230, 0.85), 8, 0.2, 0, 0);
+}

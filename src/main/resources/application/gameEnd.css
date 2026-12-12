@@ -2,33 +2,74 @@
     -fx-background-image: url("gameEnd.jpg");
     -fx-background-size: cover;
     -fx-background-position: center center;
-}
-
-
- .result{
-   -fx-font-family: "Comic Sans MS", sans-serif;
- }
-.label {
-  -fx-font-family: "Arial", sans-serif;
-  
-}
-
-
-/* Common button style */
-.button {
-    -fx-background-color: #4357D5; /* Dark grayish-purple */
-    -fx-text-fill: #ffffff; /* White text */
-    -fx-font-size: 12px;
     -fx-font-family: "Space Age", sans-serif;
-    -fx-background-radius: 5px; /* Rounded corners */
-    -fx-border-radius: 5px;
-    -fx-padding: 10px 20px; /* Padding */
 }
 
-.button:hover {
-    -fx-background-color: #333333; /* Lighter gray on hover */
+.scrim {
+    -fx-background-color: linear-gradient(to bottom, rgba(4, 7, 22, 0.35), rgba(4, 7, 22, 0.78));
 }
 
-.button:pressed {
-    -fx-background-color: #4357D5; /* Original color when pressed */
+.label {
+    -fx-font-family: "Space Age", sans-serif;
+}
+
+.title {
+    -fx-font-size: 32px;
+    -fx-text-fill: #f4f8ff;
+    -fx-effect: dropshadow(gaussian, rgba(86, 138, 255, 0.9), 22, 0.35, 0, 0);
+}
+
+.subtitle {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.9);
+}
+
+.panel {
+    -fx-background-color: linear-gradient(to bottom right, rgba(10, 16, 40, 0.72), rgba(10, 16, 40, 0.86));
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(100, 140, 240, 0.38);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 22, 0.3, 0, 6);
+}
+
+.message {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-text-fill: #eaf1ff;
+}
+
+.button {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+}
+
+.other {
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(20, 32, 72, 0.72);
+    -fx-border-color: rgba(100, 140, 240, 0.4);
+    -fx-text-fill: #dfe8ff;
+}
+
+.other:hover {
+    -fx-background-color: rgba(48, 74, 160, 0.9);
+    -fx-border-color: rgba(140, 178, 255, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(74, 122, 255, 0.5), 12, 0.15, 0, 0);
+}
+
+.primary {
+    -fx-font-size: 13px;
+    -fx-background-color: linear-gradient(to right, #4f7bff, #2a4bd8);
+    -fx-border-color: rgba(170, 200, 255, 0.55);
+    -fx-effect: dropshadow(gaussian, rgba(74, 122, 255, 0.6), 18, 0.25, 0, 4);
+}
+
+.primary:hover {
+    -fx-background-color: linear-gradient(to right, #6a92ff, #3658e6);
+    -fx-effect: dropshadow(gaussian, rgba(110, 156, 255, 0.85), 22, 0.3, 0, 4);
 }

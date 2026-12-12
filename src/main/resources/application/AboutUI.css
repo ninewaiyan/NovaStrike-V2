@@ -2,29 +2,87 @@
     -fx-background-image: url("../images/background_img/aboutUIground.jpg");
     -fx-background-size: cover;
     -fx-background-position: center center;
+    -fx-font-family: "Space Age", sans-serif;
+}
+
+.scrim {
+    -fx-background-color: linear-gradient(to bottom, rgba(4, 7, 22, 0.62), rgba(4, 7, 22, 0.9));
 }
 
 .label {
-  -fx-font-family: "Arial", sans-serif;
-  
-}
-
-/* Common button style */
-.button {
-    -fx-background-color: #4357D5; /* Dark grayish-purple */
-    -fx-text-fill: #FFFFFF; /* White text */
-    -fx-font-size: 18px;
     -fx-font-family: "Space Age", sans-serif;
-    -fx-background-radius: 5px; /* Rounded corners */
-    
-     /* Padding */
 }
 
-.button:hover {
-    -fx-background-color: #333333; /* Lighter gray on hover */
+.title {
+    -fx-font-size: 28px;
+    -fx-text-fill: #f4f8ff;
+    -fx-effect: dropshadow(gaussian, rgba(86, 138, 255, 0.9), 20, 0.35, 0, 0);
 }
 
-.button:pressed {
-    -fx-background-color: #4357D5; /* Original color when pressed */
+.subtitle {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.85);
 }
 
+.card {
+    -fx-background-color: linear-gradient(to bottom, rgba(34, 52, 108, 0.8), rgba(10, 16, 40, 0.92));
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(100, 140, 240, 0.38);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(72, 122, 255, 0.32), 20, 0.2, 0, 6);
+}
+
+.name {
+    -fx-font-size: 13px;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 5, 0, 0, 1);
+}
+
+.role {
+    -fx-font-size: 8px;
+    -fx-text-fill: rgba(150, 190, 255, 0.85);
+}
+
+.panel {
+    -fx-background-color: linear-gradient(to bottom right, rgba(34, 52, 108, 0.72), rgba(10, 16, 40, 0.88));
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(100, 140, 240, 0.32);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(72, 122, 255, 0.28), 18, 0.2, 0, 6);
+}
+
+.credit {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: #d9e4ff;
+}
+
+.email {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: #72c8f4;
+}
+
+.button {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+}
+
+.backDesign {
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(20, 32, 72, 0.72);
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(100, 140, 240, 0.4);
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #dfe8ff;
+}
+
+.backDesign:hover {
+    -fx-background-color: rgba(48, 74, 160, 0.9);
+    -fx-border-color: rgba(140, 178, 255, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(74, 122, 255, 0.5), 12, 0.15, 0, 0);
+}

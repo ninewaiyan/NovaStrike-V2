@@ -5,42 +5,33 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="700.0" stylesheets="@homeUI.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.HomeUIController">
    <children>
-      <Label alignment="CENTER" layoutX="71.0" layoutY="14.0" prefHeight="74.0" prefWidth="442.0" text="Nova Strike" textFill="WHITE">
-         <font>
-            <Font size="50.0" />
-         </font>
-      </Label>
-      <Button layoutX="53.0" layoutY="107.0" mnemonicParsing="false" onAction="#processGameStart" prefHeight="40.0" prefWidth="200.0" styleClass="space-button" stylesheets="@homeUI.css" text="Start">
-         <font>
-            <Font size="24.0" />
-         </font></Button>
-      <Button layoutX="53.0" layoutY="165.0" mnemonicParsing="false" onAction="#processMenu" prefHeight="40.0" prefWidth="200.0" styleClass="space-button" stylesheets="@homeUI.css" text="Menu">
-         <font>
-            <Font size="24.0" />
-         </font></Button>
-      <Button layoutX="53.0" layoutY="278.0" mnemonicParsing="false" onAction="#processHelp" prefHeight="40.0" prefWidth="200.0" styleClass="space-button" stylesheets="@homeUI.css" text="Help">
-         <font>
-            <Font size="24.0" />
-         </font></Button>
-      <Button layoutX="53.0" layoutY="336.0" mnemonicParsing="false" onAction="#processExit" prefHeight="40.0" prefWidth="200.0" styleClass="space-button" stylesheets="@homeUI.css" text="Exit">
-         <font>
-            <Font size="24.0" />
-         </font></Button>
-      <Button layoutX="53.0" layoutY="221.0" mnemonicParsing="false" onAction="#processPeaceMode" prefHeight="40.0" prefWidth="200.0" styleClass="space-button" stylesheets="@homeUI.css" text="Peace Mode">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Button>
-      <ImageView fitHeight="333.0" fitWidth="506.0" layoutX="237.0" layoutY="88.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/logo/ship.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="32.0" fitWidth="35.0" layoutX="14.0" layoutY="404.0" onMouseClicked="#processAbout" pickOnBounds="true" preserveRatio="true">
+      <Region layoutX="0.0" layoutY="0.0" mouseTransparent="true" prefHeight="450.0" prefWidth="700.0" styleClass="scrim" />
+
+      <Label alignment="CENTER" layoutX="0.0" layoutY="26.0" prefWidth="700.0" styleClass="title" text="NOVA STRIKE" />
+      <Label alignment="CENTER" layoutX="0.0" layoutY="72.0" prefWidth="700.0" styleClass="subtitle" text="DEEP SPACE ARCADE" />
+
+      <Button layoutX="48.0" layoutY="120.0" mnemonicParsing="false" onAction="#processGameStart" prefHeight="46.0" prefWidth="214.0" styleClass="space-button" text="Start" />
+      <Button layoutX="48.0" layoutY="172.0" mnemonicParsing="false" onAction="#processMenu" prefHeight="46.0" prefWidth="214.0" styleClass="space-button" text="Menu" />
+      <Button layoutX="48.0" layoutY="224.0" mnemonicParsing="false" onAction="#processPeaceMode" prefHeight="46.0" prefWidth="214.0" styleClass="space-button" text="Peace Mode" />
+      <Button layoutX="48.0" layoutY="276.0" mnemonicParsing="false" onAction="#processHelp" prefHeight="46.0" prefWidth="214.0" styleClass="space-button" text="Help" />
+      <Button layoutX="48.0" layoutY="328.0" mnemonicParsing="false" onAction="#processExit" prefHeight="46.0" prefWidth="214.0" styleClass="space-button" text="Exit" />
+
+      <StackPane layoutX="300.0" layoutY="86.0" prefHeight="270.0" prefWidth="360.0" styleClass="ship-frame">
+         <children>
+            <ImageView fitHeight="250.0" fitWidth="340.0" pickOnBounds="true" preserveRatio="true" smooth="true">
+               <image>
+                  <Image url="@../images/logo/ship.png" />
+               </image>
+            </ImageView>
+         </children>
+      </StackPane>
+
+      <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="16.0" layoutY="404.0" onMouseClicked="#processAbout" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
          <image>
             <Image url="@../images/logo/i.png" />
          </image>

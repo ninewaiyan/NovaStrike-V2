@@ -8,6 +8,11 @@ public class Enemy extends ImageView {
     private boolean dead;
     private  int hp ;
 
+    // Smarter combat: each enemy has its own orbit direction and fire timing.
+    private final int strafeDir = Math.random() < 0.5 ? -1 : 1;
+    private final long shootCooldown;
+    private long lastShotTime;
+
     public Enemy(int x, int y, int w, int h, double speed,int hp, Image image) {
         this.setImage(image);
         this.setFitWidth(w);
@@ -17,59 +22,62 @@ public class Enemy extends ImageView {
         this.speed = speed;
         this.dead = false;
         this.hp = hp;
-        
+
+        long base = Math.max(400_000_000L, 1_100_000_000L - (long) hp * 40_000_000L);
+        this.shootCooldown = base + (long) (Math.random() * 350_000_000L);
+        this.lastShotTime = System.nanoTime() + (long) (Math.random() * 900_000_000L);
     }
     
     public void stop() {
     	
     }
     public void moveUpperLeft() {
-    	setRotate(315);
+    	face(315);
     	if (getTranslateX() > 0) {
-            setTranslateX(getTranslateX() - speed);
+            setTranslateX(getTranslateX() - step());
             
         }
     	
     	 if (getTranslateY() > 0) {
-             setTranslateY(getTranslateY() - speed);
+             setTranslateY(getTranslateY() - step());
          }
     	
     
     }
     
     public void moveUnderLeft() {
-    	setRotate(225);
+    	face(225);
     	if (getTranslateX() > 0) {
-            setTranslateX(getTranslateX() - speed/2);
+            setTranslateX(getTranslateX() - step()/2);
             
         }
     	if (getTranslateY() + getFitHeight() < GamePanel.SCREEN_HEIGHT + 60) {
-            setTranslateY(getTranslateY() + speed/2);
+            setTranslateY(getTranslateY() + step()/2);
         }
     	
     	
     }
     
     public void moveUpperRight() {
-    	setRotate(45);
+    	face(45);
     	 if (getTranslateX() + getFitWidth() < GamePanel.SCREEN_WIDTH) {
-             setTranslateX(getTranslateX() + speed/2);
+             setTranslateX(getTranslateX() + step()/2);
          }
     	 
     	 if (getTranslateY() > 0) {
-             setTranslateY(getTranslateY() - speed/2);
+             setTranslateY(getTranslateY() - step()/2);
          }
     	
     }
     
     public void moveUnderRight() {
-    	setRotate(135);
+    	face(135);
     	
     	if (getTranslateX() + getFitWidth() < GamePanel.SCREEN_WIDTH) {
-            setTranslateX(getTranslateX() + speed/2);
+            setTranslateX(getTranslateX() + step()/2);
         }
     	if (getTranslateY() + getFitHeight() < GamePanel.SCREEN_HEIGHT + 60) {
-            setTranslateY(getTranslateY() + speed/2);
+            setTranslateY(getTranslateY() + step()/2);
         }
     	
     }
@@ -77,10 +85,10 @@ public class Enemy extends ImageView {
    
 
     public void moveLeft() {
-    	setRotate(270); // Set rotation to face left
+    	face(270); // Set rotation to face left
     
     	if (getTranslateX() > 0) {
-            setTranslateX(getTranslateX() - speed);
+            setTranslateX(getTranslateX() - step());
             
         }
     	
@@ -89,25 +97,36 @@ public class Enemy extends ImageView {
 
     public void moveRight() {
        
-        setRotate(90); // Set rotation to face right
+        face(90); // Set rotation to face right
         if (getTranslateX() + getFitWidth() < GamePanel.SCREEN_WIDTH) {
-            setTranslateX(getTranslateX() + speed);
+            setTranslateX(getTranslateX() + step());
         }
     }
 
     public void moveUp() {
       
-        setRotate(0); // Set rotation to face up
+        face(0); // Set rotation to face up
         if (getTranslateY() > 0) {
-            setTranslateY(getTranslateY() - speed);
+            setTranslateY(getTranslateY() - step());
         }
     }
 
     public void moveDown() {
        
-        setRotate(180); // Set rotation to face down
+        face(180); // Set rotation to face down
         if (getTranslateY() + getFitHeight() < GamePanel.SCREEN_HEIGHT + 60) {
-            setTranslateY(getTranslateY() + speed);
+            setTranslateY(getTranslateY() + step());
+        }
+    }
+
+
+    private double step() {
+        return speed * GameObject.deltaScale;
+    }
+
+    private void face(double angle) {
+        if (getRotate() != angle) {
+            setRotate(angle);
         }
     }
 
@@ -138,5 +157,22 @@ public class Enemy extends ImageView {
 	public void setHealPoint(int healPoint) {
 		this.hp = healPoint;
 	}
+
+	public int getStrafeDir() {
+		return strafeDir;
+	}
+
+	public long getShootCooldown() {
+		return shootCooldown;
+	}
+
+	public long getLastShotTime() {
+		return lastShotTime;
+	}
+
+	public void setLastShotTime(long lastShotTime) {
+		this.lastShotTime = lastShotTime;
+	}
+
     
 }

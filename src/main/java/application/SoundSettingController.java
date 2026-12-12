@@ -182,10 +182,10 @@ public class SoundSettingController implements Initializable {
         for (int i = 0; i < buttonArray.length; i++) {
             if (i == activeIndex) {
               
-            	buttonArray[i].setStyle("-fx-background-color: green;");
+            	buttonArray[i].setStyle("-fx-background-color: linear-gradient(to right, #6a92ff, #3658e6);");
           } else {
            
-        	  buttonArray[i].setStyle("-fx-background-color: #64719C;");
+        	  buttonArray[i].setStyle("-fx-background-color: rgba(40, 62, 132, 0.72);");
            }
         }
     }

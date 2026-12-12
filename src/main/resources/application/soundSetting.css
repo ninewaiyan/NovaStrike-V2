@@ -1,0 +1,105 @@
+.root {
+    -fx-background-image: url("backgroundA.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-font-family: "Space Age", sans-serif;
+}
+
+.scrim {
+    -fx-background-color: linear-gradient(to bottom, rgba(4, 7, 22, 0.62), rgba(4, 7, 22, 0.9));
+}
+
+.label {
+    -fx-font-family: "Space Age", sans-serif;
+}
+
+.title {
+    -fx-font-size: 26px;
+    -fx-text-fill: #f4f8ff;
+    -fx-effect: dropshadow(gaussian, rgba(86, 138, 255, 0.9), 20, 0.35, 0, 0);
+}
+
+.subtitle {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.85);
+}
+
+.section {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.8);
+}
+
+.key {
+    -fx-font-size: 9px;
+    -fx-text-fill: rgba(150, 190, 255, 0.8);
+}
+
+.panel {
+    -fx-background-color: linear-gradient(to bottom right, rgba(34, 52, 108, 0.78), rgba(10, 16, 40, 0.9));
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(100, 140, 240, 0.38);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(72, 122, 255, 0.32), 20, 0.2, 0, 6);
+}
+
+.button {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-background-radius: 9px;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+}
+
+.track {
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0px 0px 0px 16px;
+    -fx-background-color: linear-gradient(to right, rgba(40, 62, 132, 0.72), rgba(18, 28, 66, 0.6));
+    -fx-border-color: rgba(100, 140, 240, 0.32);
+    -fx-text-fill: #dfe8ff;
+}
+
+.track:hover {
+    -fx-background-color: linear-gradient(to right, rgba(66, 100, 200, 0.9), rgba(30, 46, 110, 0.8));
+    -fx-border-color: rgba(140, 178, 255, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(74, 122, 255, 0.45), 12, 0.15, 0, 0);
+}
+
+.toggle {
+    -fx-font-size: 11px;
+    -fx-background-color: linear-gradient(to right, #2fbf71, #1f8f52);
+    -fx-border-color: rgba(160, 240, 200, 0.55);
+}
+
+.toggle:hover {
+    -fx-effect: dropshadow(gaussian, rgba(60, 220, 140, 0.6), 12, 0.2, 0, 0);
+}
+
+.backDesign {
+    -fx-font-family: "Space Age", sans-serif;
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(20, 32, 72, 0.72);
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(100, 140, 240, 0.4);
+    -fx-border-radius: 10px;
+    -fx-text-fill: #dfe8ff;
+}
+
+.backDesign:hover {
+    -fx-background-color: rgba(48, 74, 160, 0.9);
+    -fx-border-color: rgba(140, 178, 255, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(74, 122, 255, 0.5), 12, 0.15, 0, 0);
+}
+
+/* Toggle states applied by the controller at runtime. */
+.green-button {
+    -fx-background-color: linear-gradient(to right, #2fbf71, #1f8f52);
+    -fx-text-fill: white;
+}
+
+.red-button {
+    -fx-background-color: linear-gradient(to right, #d84a4a, #a52a2a);
+    -fx-text-fill: white;
+}

@@ -1,7 +1,8 @@
 package application;
 
-import java.io.ByteArrayOutputStream;
+import java.io.BufferedInputStream;
 import java.io.InputStream;
+import java.util.Arrays;
 
 import javax.sound.sampled.AudioFormat;
 
@@ -19,10 +20,12 @@ final class Mp3Decoder {
     static final class Decoded {
         private final AudioFormat format;
         private final byte[] pcm;
+        private final int length;
 
-        private Decoded(AudioFormat format, byte[] pcm) {
+        private Decoded(AudioFormat format, byte[] pcm, int length) {
             this.format = format;
             this.pcm = pcm;
+            this.length = length;
         }
 
         AudioFormat format() {
@@ -32,15 +35,24 @@ final class Mp3Decoder {
         byte[] pcm() {
             return pcm;
         }
+
+        int length() {
+            return length;
+        }
     }
 
     private Mp3Decoder() {
     }
 
     static Decoded decode(InputStream input) throws Exception {
-        Bitstream bitstream = new Bitstream(input);
+        return decode(input, 1 << 16);
+    }
+
+    static Decoded decode(InputStream input, int initialCapacity) throws Exception {
+        Bitstream bitstream = new Bitstream(new BufferedInputStream(input, 1 << 16));
         Decoder decoder = new Decoder();
-        ByteArrayOutputStream pcm = new ByteArrayOutputStream();
+        byte[] pcm = new byte[Math.max(initialCapacity, 1 << 16)];
+        int pcmLength = 0;
         AudioFormat format = null;
         try {
             while (true) {
@@ -53,8 +65,21 @@ final class Mp3Decoder {
                     format = new AudioFormat(decoder.getOutputFrequency(), 16,
                             decoder.getOutputChannels(), true, false);
                 }
-                byte[] bytes = toPcmBytes(sample.getBuffer(), sample.getBufferLength());
-                pcm.write(bytes, 0, bytes.length);
+
+                int samples = sample.getBufferLength();
+                int needed = samples * 2;
+                if (pcmLength + needed > pcm.length) {
+                    int grown = Math.max(pcm.length * 2, pcmLength + needed);
+                    pcm = Arrays.copyOf(pcm, grown);
+                }
+                short[] buffer = sample.getBuffer();
+                int offset = pcmLength;
+                for (int i = 0; i < samples; i++) {
+                    short value = buffer[i];
+                    pcm[offset + i * 2] = (byte) (value & 0xff);
+                    pcm[offset + i * 2 + 1] = (byte) ((value >> 8) & 0xff);
+                }
+                pcmLength += needed;
                 bitstream.closeFrame();
             }
         } finally {
@@ -63,16 +88,6 @@ final class Mp3Decoder {
         if (format == null) {
             throw new IllegalArgumentException("No MP3 frames found");
         }
-        return new Decoded(format, pcm.toByteArray());
-    }
-
-    static byte[] toPcmBytes(short[] samples, int length) {
-        byte[] bytes = new byte[length * 2];
-        for (int i = 0; i < length; i++) {
-            short sample = samples[i];
-            bytes[i * 2] = (byte) (sample & 0xff);
-            bytes[i * 2 + 1] = (byte) ((sample >> 8) & 0xff);
-        }
-        return bytes;
+        return new Decoded(format, pcm, pcmLength);
     }
 }

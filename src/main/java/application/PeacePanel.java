@@ -4,6 +4,7 @@ import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Bounds;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -21,15 +22,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
-import java.time.Duration;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 import java.util.ResourceBundle;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class PeacePanel {
 
@@ -54,6 +53,7 @@ public class PeacePanel {
 	static final double SCREEN_WIDTH = Screen.getPrimary().getVisualBounds().getWidth();
 	static final double SCREEN_HEIGHT = Screen.getPrimary().getVisualBounds().getHeight();
 	private static final double DELTA_TIME = 0.016;
+	private static final long FRAME_INTERVAL_NANOS = (long) (DELTA_TIME * 1_000_000_000);
 
 	private Image playerImage;
 
@@ -120,6 +120,37 @@ public class PeacePanel {
 	private Pane root = new Pane();
 	private Set<KeyCode> currentlyActiveKeys = new HashSet<>();
 
+	// Shared effect expiry list instead of one AnimationTimer per effect.
+	private final List<Effect> effects = new ArrayList<>();
+	private final Random random = new Random();
+
+	// Reused each frame so the update loop does not allocate new collections.
+	private final List<Children> children = new ArrayList<>();
+	private final List<Bullet> bullets = new ArrayList<>();
+
+	// Real frame timestamps let movement scale with elapsed time between pulses.
+	private static final double NOMINAL_FRAME_NANOS = 1_000_000_000.0 / 60.0;
+	private long lastFrameNanos = 0;
+
+	// Cache UI values so text/layout only updates when they actually change.
+	private int lastHappyShown = -1;
+	private double lastHpShown = -1;
+	private String lastHpStyle = "";
+	private int lastSecondsShown = -1;
+
+	private boolean pauseKeyHeld = false;
+	private boolean musicStarted = false;
+
+	private static final class Effect {
+		final Node node;
+		final long expiresAt;
+
+		Effect(Node node, long expiresAt) {
+			this.node = node;
+			this.expiresAt = expiresAt;
+		}
+	}
+
 	// Cooldown and limit for player bullets
 	private long lastPlayerShotTime = 0;
 	private static final long PLAYER_SHOOT_COOLDOWN = 1500_00000L;
@@ -176,7 +207,7 @@ public class PeacePanel {
 		currentBullet.setStrokeWidth(1);
 		root.getChildren().add(currentBullet);
 
-		shield = new Text("HP :" + PLAYER_HEAL_POINT);
+		shield = new Text("HP :");
 		shield.setFont(new Font(20));
 		shield.setX(SCREEN_WIDTH - 260);
 		shield.setY(30);
@@ -271,11 +302,9 @@ public class PeacePanel {
 			@Override
 			public void handle(long now) {
 
-				if (now - lastUpdate >= DELTA_TIME * 1_000_000_000) {
+				if (now - lastUpdate >= FRAME_INTERVAL_NANOS) {
 
-					pauseClick();
-
-					pause();
+					handlePauseInput();
 
 					lastUpdate = now;
 				}
@@ -286,16 +315,28 @@ public class PeacePanel {
 		pauseTimer.start();
 
 		game_timer = new AnimationTimer() {
-			private long lastUpdate = 0;
 
 			@Override
 			public void handle(long now) {
 
-				updateTimerText();
-				if (now - lastUpdate >= DELTA_TIME * 1_000_000_000) {
-					update();
-					lastUpdate = now;
+				if (lastFrameNanos == 0) {
+					lastFrameNanos = now;
+					return;
 				}
+
+				long elapsed = now - lastFrameNanos;
+				lastFrameNanos = now;
+
+				double scale = elapsed / NOMINAL_FRAME_NANOS;
+				if (scale > 4.0) {
+					scale = 4.0;
+				} else if (scale <= 0.0) {
+					scale = 1.0;
+				}
+				GameObject.deltaScale = scale;
+
+				updateTimerText();
+				update(now);
 			}
 		};
 
@@ -308,43 +349,68 @@ public class PeacePanel {
 		return root;
 	}
 
-	private void pauseClick() {
-		if (currentlyActiveKeys.contains(KeyCode.P)) {
+	private void handlePauseInput() {
+		boolean pDown = currentlyActiveKeys.contains(KeyCode.P);
+		if (pDown && !pauseKeyHeld) {
 			ispaused = !ispaused;
+			applyPauseState();
+		}
+		pauseKeyHeld = pDown;
 
+		// Quit only while paused, and while the pause timer is still polling.
+		if (ispaused && currentlyActiveKeys.contains(KeyCode.Y)) {
+			System.exit(0);
 		}
 	}
 
-	private void pause() {
+	private void applyPauseState() {
 		if (ispaused) {
 			backgroundMusic.pause();
 
 			game_timer.stop();
 			ChildSpawner.stop();
 			gameLongTime.stop();
-
-			if (currentlyActiveKeys.contains(KeyCode.Y)) {
-				System.exit(0);
-			}
 		} else {
 			if (gameStart) {
 				backgroundMusic.play();
-
+				musicStarted = true;
 			}
 
 			game_timer.start();
 			ChildSpawner.start();
 			gameLongTime.start();
+			lastFrameNanos = 0;
 
+		}
+	}
+
+	private void stopAllTimers() {
+		if (game_timer != null) {
+			game_timer.stop();
+		}
+		if (ChildSpawner != null) {
+			ChildSpawner.stop();
+		}
+		if (gameLongTime != null) {
+			gameLongTime.stop();
+		}
+		if (pauseTimer != null) {
+			pauseTimer.stop();
 		}
 	}
 
 	private void updateTimerText() {
 
-		LONG_TIME = (int) gameTime;
-		int hours = (int) (gameTime / 3600);
-		int minutes = (int) ((gameTime % 3600) / 60);
-		int seconds = (int) (gameTime % 60);
+		int totalSeconds = gameTime;
+		if (totalSeconds == lastSecondsShown) {
+			return;
+		}
+		lastSecondsShown = totalSeconds;
+
+		LONG_TIME = totalSeconds;
+		int hours = totalSeconds / 3600;
+		int minutes = (totalSeconds % 3600) / 60;
+		int seconds = totalSeconds % 60;
 
 		String timeFormatted = String.format("%02d:%02d:%02d", hours, minutes, seconds);
 		timerText.setText("Time: " + timeFormatted);
@@ -502,24 +568,34 @@ public class PeacePanel {
 
 	}
 
-	private List<Object> sprites() {
-		return root.getChildren().stream()
-				.filter(n -> n instanceof Player || n instanceof Children || n instanceof Bullet)
-				.collect(Collectors.toList());
-	}
-
-	private void update() {
+	private void update(long now) {
 
 		if (!gameStart) {
 			return;
 		}
 
-		handleCollisions();
+		// Snapshot moving objects once per frame instead of re-streaming children.
+		children.clear();
+		bullets.clear();
+		for (Node node : root.getChildren()) {
+			if (node instanceof Children) {
+				children.add((Children) node);
+			} else if (node instanceof Bullet) {
+				bullets.add((Bullet) node);
+			}
+		}
+
+		pruneEffects(now);
+		handleCollisions(bullets, children);
 		handlePlayerMovement();
 		handleBulletDirection();
 		updateGameStatus();
 		playMusic();
 		gameEnd();
+		removeDeadNodes();
+	}
+
+	private void removeDeadNodes() {
 		root.getChildren().removeIf(n -> {
 			if (n instanceof Player) {
 				return ((Player) n).isDead();
@@ -532,22 +608,43 @@ public class PeacePanel {
 		});
 	}
 
+	private void pruneEffects(long now) {
+		for (Iterator<Effect> it = effects.iterator(); it.hasNext();) {
+			Effect effect = it.next();
+			if (now >= effect.expiresAt) {
+				root.getChildren().remove(effect.node);
+				it.remove();
+			}
+		}
+	}
+
 	void updateGameStatus() {
-		HappyCountText.setText("Happy Children: " + NUMBER_OF_HAPPY);
-		shield.setText("HP :");
-		double hp = (double) PLAYER_HEAL_POINT / 100;
-		if (hp >= 0.8) {
-			shieldProgressBar.setStyle("-fx-accent: green;");
-		} else if (hp >= 0.6) {
-			shieldProgressBar.setStyle("-fx-accent: yellow;");
-		} else if (hp >= 0.4) {
-			shieldProgressBar.setStyle("-fx-accent: orange;");
-		} else {
-			shieldProgressBar.setStyle("-fx-accent: red;");
+		if (NUMBER_OF_HAPPY != lastHappyShown) {
+			lastHappyShown = NUMBER_OF_HAPPY;
+			HappyCountText.setText("Happy Children: " + NUMBER_OF_HAPPY);
 		}
 
-		healPoint.setNumber(hp);
+		double hp = (double) PLAYER_HEAL_POINT / 100;
 
+		String style;
+		if (hp >= 0.8) {
+			style = "-fx-accent: green;";
+		} else if (hp >= 0.6) {
+			style = "-fx-accent: yellow;";
+		} else if (hp >= 0.4) {
+			style = "-fx-accent: orange;";
+		} else {
+			style = "-fx-accent: red;";
+		}
+		if (!style.equals(lastHpStyle)) {
+			lastHpStyle = style;
+			shieldProgressBar.setStyle(style);
+		}
+
+		if (hp != lastHpShown) {
+			lastHpShown = hp;
+			healPoint.setNumber(hp);
+		}
 	}
 
 	private void handlePlayerMovement() {
@@ -605,8 +702,6 @@ public class PeacePanel {
 		if (who instanceof Player) {
 
 			if (now - lastPlayerShotTime >= PLAYER_SHOOT_COOLDOWN) {
-
-				Random random = new Random();
 
 				int b = random.nextInt(19);
 
@@ -756,38 +851,39 @@ public class PeacePanel {
 		}
 	}
 
-	private void handleCollisions() {
-		List<Object> objects = sprites();
-		List<Object> bulletsToRemove = new ArrayList<>();
-		List<Object> childToHappy = new ArrayList<>();
+	private void handleCollisions(List<Bullet> bullets, List<Children> children) {
+		// Cache child bounds once per frame instead of recomputing them for
+		// every bullet/child pair.
+		Bounds[] childBounds = new Bounds[children.size()];
+		for (int i = 0; i < childBounds.length; i++) {
+			childBounds[i] = children.get(i).getBoundsInParent();
+		}
 
-		for (Object s : objects) {
-			if (s instanceof Bullet) {
-				Bullet bullet = (Bullet) s;
-				bullet.move();
-				if (bullet.getOwner().equals("player")) {
-					for (Object e : objects) {
-						if (e instanceof Children) {
-							Children child = (Children) e;
-
-							if (bullet.getBoundsInParent().intersects(child.getBoundsInParent())) {
-								// enemy.setDead(true);
-
-								childHappy(child);
-								bulletHit(bullet);
-
-							}
+		for (Bullet bullet : bullets) {
+			if (bullet.isDead()) {
+				continue;
+			}
+			bullet.move();
+			if (bullet.isDead()) {
+				continue;
+			}
+			if ("player".equals(bullet.getOwner())) {
+				Bounds bulletBounds = bullet.getBoundsInParent();
+				for (int i = 0; i < children.size(); i++) {
+					Children child = children.get(i);
+					if (child.isHappy()) {
+						continue;
+					}
+					if (bulletBounds.intersects(childBounds[i])) {
+						childHappy(child);
+						bulletHit(bullet);
+						if (bullet.isDead()) {
+							break;
 						}
 					}
 				}
-				bulletsToRemove.add(bullet);
-
 			}
 		}
-
-		// Remove bullets and enemies marked for removal
-		objects.removeAll(bulletsToRemove);
-		objects.removeAll(childToHappy);
 	}
 
 	private void childHappy(Children child) {
@@ -821,7 +917,6 @@ public class PeacePanel {
 	}
 
 	private void createHappiness(double x, double y, double width, double height) {
-		Random random = new Random();
 		int h = random.nextInt(3);
 		switch (h) {
 		case 1:
@@ -837,25 +932,12 @@ public class PeacePanel {
 		happiness.setX(x - width / 2);
 		happiness.setY(y - height / 2);
 
-		root.getChildren().add(happiness);
+		addEffect(happiness, 3_000_000_000L);
+	}
 
-		// Remove the explosion after a short delay
-		AnimationTimer timer = new AnimationTimer() {
-			private long startTime = -1;
-
-			@Override
-			public void handle(long now) {
-				if (startTime == -1) {
-					startTime = now;
-				}
-
-				if (now - startTime >= 3000_000_000L) { // 3 seconds
-					root.getChildren().remove(happiness);
-					stop();
-				}
-			}
-		};
-		timer.start();
+	private void addEffect(Node node, long lifetimeNanos) {
+		root.getChildren().add(node);
+		effects.add(new Effect(node, System.nanoTime() + lifetimeNanos));
 	}
 
 	private void createHitEffect(double x, double y, double width, double height) {
@@ -866,31 +948,12 @@ public class PeacePanel {
 		hittingEffect.setX(x - width / 2);
 		hittingEffect.setY(y - height / 2);
 
-		root.getChildren().add(hittingEffect);
-
-		// Remove the explosion after a short delay
-		AnimationTimer timer = new AnimationTimer() {
-			private long startTime = -1;
-
-			@Override
-			public void handle(long now) {
-				if (startTime == -1) {
-					startTime = now;
-				}
-
-				if (now - startTime >= 300_000_000) { // 0.3 seconds
-					root.getChildren().remove(hittingEffect);
-					stop();
-				}
-			}
-		};
-		timer.start();
+		addEffect(hittingEffect, 300_000_000L);
 	}
 
 	private void createPortalEffect(double x, double y, double width, double height) {
 
-		Random randon = new Random();
-		int c = randon.nextInt(3);
+		int c = random.nextInt(3);
 		switch (c) {
 	
 		case 1: {
@@ -903,33 +966,13 @@ public class PeacePanel {
 		}
 		}
 
-  ImageView Effect = new ImageView(hungyEffect);
-			Effect.setFitWidth(width);
-			Effect.setFitHeight(height);
-			Effect.setX(x - width / 2);
-			Effect.setY(y - height / 2);
-			root.getChildren().add(Effect);
-		
-		
+		ImageView effect = new ImageView(hungyEffect);
+		effect.setFitWidth(width);
+		effect.setFitHeight(height);
+		effect.setX(x - width / 2);
+		effect.setY(y - height / 2);
 
-		// Remove the explosion after a short delay
-		AnimationTimer timer = new AnimationTimer() {
-			private long startTime = -1;
-
-			@Override
-			public void handle(long now) {
-				if (startTime == -1) {
-					startTime = now;
-				}
-
-				if (now - startTime >= 300_000_0000L) { // seconds
-					root.getChildren().remove(Effect);
-
-					stop();
-				}
-			}
-		};
-		timer.start();
+		addEffect(effect, 3_000_000_000L);
 	}
 
 	private void AllChildrenHappy() {
@@ -941,16 +984,17 @@ public class PeacePanel {
 	}
 
 	private void playMusic() {
-		if (gameStart) {
-
-			backgroundMusic.setLooping(true);
-			backgroundMusic.play();
-
-		} else {
+		if (!gameStart) {
 			backgroundMusic.stop();
-
+			musicStarted = false;
+			return;
 		}
 
+		if (!musicStarted) {
+			backgroundMusic.setLooping(true);
+			backgroundMusic.play();
+			musicStarted = true;
+		}
 	}
 
 	private void gameEnd() {
@@ -960,8 +1004,12 @@ public class PeacePanel {
 			gameisRunning();
 
 			HomeUIController.GameStart = false;
+			stopAllTimers();
 			AllChildrenHappy();
 			removeAllBullets();
+			effects.clear();
+			backgroundMusic.stop();
+			musicStarted = false;
 			// Clear the root pane of all nodes (except the player if needed)
 			root.getChildren().clear();
 			try {

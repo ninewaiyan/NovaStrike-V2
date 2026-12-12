@@ -2,38 +2,89 @@
     -fx-background-image: url("../images/background_img/aboutUIground.jpg");
     -fx-background-size: cover;
     -fx-background-position: center center;
+    -fx-font-family: "Space Age", sans-serif;
+}
+
+.scrim {
+    -fx-background-color: linear-gradient(to bottom, rgba(4, 7, 22, 0.62), rgba(4, 7, 22, 0.9));
+}
+
+.label {
+    -fx-font-family: "Space Age", sans-serif;
+}
+
+.title {
+    -fx-font-size: 26px;
+    -fx-text-fill: #f4f8ff;
+    -fx-effect: dropshadow(gaussian, rgba(86, 138, 255, 0.9), 20, 0.35, 0, 0);
+}
+
+.subtitle {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.85);
+}
+
+.section {
+    -fx-font-size: 10px;
+    -fx-text-fill: rgba(150, 190, 255, 0.8);
+}
+
+.panel {
+    -fx-background-color: linear-gradient(to bottom right, rgba(34, 52, 108, 0.78), rgba(10, 16, 40, 0.9));
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(100, 140, 240, 0.38);
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(72, 122, 255, 0.32), 20, 0.2, 0, 6);
+}
+
+.art-frame {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 70%, rgba(70, 120, 255, 0.2), rgba(10, 16, 40, 0.0));
+    -fx-background-radius: 12px;
+}
+
+.button {
+    -fx-font-family: "Arial", sans-serif;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
 }
 
 .single {
-	-fx-background-color: #4357D5; /* Dark grayish-purple */
-    -fx-text-fill: #FFFFFF; /* White text */
     -fx-font-size: 12px;
-    -fx-font-family: "Comic Sans MS", sans-serif;
-    -fx-background-radius: 5px; /* Rounded corners */
+    -fx-background-color: linear-gradient(to bottom, rgba(74, 112, 232, 0.92), rgba(30, 52, 148, 0.92));
+    -fx-border-color: rgba(150, 186, 255, 0.55);
 }
 
 .double {
-	-fx-background-color: #4357D5; /* Dark grayish-purple */
-    -fx-text-fill: #FFFFFF; /* White text */
-    -fx-font-size: 12px;
-    -fx-font-family: "Comic Sans MS", sans-serif;
-    -fx-background-radius: 5px; /* Rounded corners */
+    -fx-font-size: 9px;
+    -fx-background-color: linear-gradient(to bottom, rgba(52, 78, 168, 0.78), rgba(22, 34, 86, 0.78));
+    -fx-border-color: rgba(120, 156, 255, 0.4);
 }
 
-.back {
-    -fx-background-color: #4357D5; /* Dark grayish-purple */
-    -fx-text-fill: #FFFFFF; /* White text */
-    -fx-font-size: 18px;
+.single:hover, .double:hover {
+    -fx-background-color: linear-gradient(to bottom, rgba(102, 142, 255, 1.0), rgba(52, 82, 200, 1.0));
+    -fx-border-color: rgba(170, 200, 255, 0.95);
+    -fx-effect: dropshadow(gaussian, rgba(90, 138, 255, 0.7), 12, 0.2, 0, 0);
+}
+
+.single:pressed, .double:pressed {
+    -fx-background-color: linear-gradient(to bottom, #3f66e0, #2039b0);
+}
+
+.other {
     -fx-font-family: "Space Age", sans-serif;
-    -fx-background-radius: 5px; /* Rounded corners */
-    
-     /* Padding */
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(20, 32, 72, 0.72);
+    -fx-border-color: rgba(100, 140, 240, 0.4);
+    -fx-text-fill: #dfe8ff;
 }
 
-.button:hover {
-    -fx-background-color: #333333; /* Lighter gray on hover */
-}
-
-.button:pressed {
-    -fx-background-color: #4357D5; /* Original color when pressed */
+.other:hover {
+    -fx-background-color: rgba(48, 74, 160, 0.9);
+    -fx-border-color: rgba(140, 178, 255, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(74, 122, 255, 0.5), 12, 0.15, 0, 0);
 }

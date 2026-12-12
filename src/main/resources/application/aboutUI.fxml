@@ -5,77 +5,57 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.Region?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" stylesheets="@AboutUI.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.AboutController">
    <children>
-      <Label layoutX="20.0" layoutY="14.0" prefHeight="34.0" prefWidth="628.0" text="About Us" textFill="WHITE">
-         <font>
-            <Font size="27.0" />
-         </font></Label>
-      <Label layoutX="73.0" layoutY="227.0" prefHeight="34.0" prefWidth="628.0" text="Developers - Mr.Nine Wai Yan (Leader),Mr. Min Thu Htun , Ms.Nwe Zar Win" textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="72.0" layoutY="268.0" prefHeight="34.0" prefWidth="628.0" text="Music  and Sound - https://pixabay.com, www.youtube.com" textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="72.0" layoutY="308.0" prefHeight="34.0" prefWidth="628.0" text="Game Character Image - From Internet " textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="72.0" layoutY="387.0" prefHeight="34.0" prefWidth="686.0" text="We developed this project for JavaSE  Final project  of  Our Institute ,Host Myanmar Institute(HMI)." textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="73.0" layoutY="426.0" prefHeight="34.0" prefWidth="628.0" text="Special Thank , Mr.Min Thu Kyaw (Lecturer),Mrs.Khaing Shwe Win ( Principal Of HMI )," textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="72.0" layoutY="467.0" prefHeight="34.0" prefWidth="628.0" text="Mrs.Chit Hsu Hlaing(Class Teacher), Our Senior Game Developers (Glaxy Shooter Team)." textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label layoutX="411.0" layoutY="549.0" prefHeight="34.0" prefWidth="402.0" text="novastrikegamedevelopment@gmail.com" textFill="#72c8f4">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Label>
-      <Label layoutX="72.0" layoutY="347.0" prefHeight="34.0" prefWidth="628.0" text="Credit - Almas Baimagambetov - www.youtube.com/@AlmasB0 " textFill="WHITE">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Button layoutX="14.0" layoutY="546.0" mnemonicParsing="false" onAction="#processBack" prefHeight="40.0" prefWidth="89.0" text="Back" />
-      <ImageView fitHeight="93.0" fitWidth="104.0" layoutX="130.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+      <Region layoutX="0.0" layoutY="0.0" mouseTransparent="true" prefHeight="600.0" prefWidth="800.0" styleClass="scrim" />
+
+      <Label alignment="CENTER" layoutX="0.0" layoutY="24.0" prefWidth="800.0" styleClass="title" text="ABOUT US" />
+      <Label alignment="CENTER" layoutX="0.0" layoutY="64.0" prefWidth="800.0" styleClass="subtitle" text="THE NOVA STRIKE TEAM" />
+
+      <Region layoutX="70.0" layoutY="104.0" prefHeight="190.0" prefWidth="200.0" styleClass="card" />
+      <Region layoutX="300.0" layoutY="104.0" prefHeight="190.0" prefWidth="200.0" styleClass="card" />
+      <Region layoutX="530.0" layoutY="104.0" prefHeight="190.0" prefWidth="200.0" styleClass="card" />
+
+      <ImageView fitHeight="93.0" fitWidth="104.0" layoutX="118.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../developer/nwy.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="93.0" fitWidth="104.0" layoutX="301.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="93.0" fitWidth="104.0" layoutX="348.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../developer/mth.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="93.0" fitWidth="104.0" layoutX="491.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="93.0" fitWidth="104.0" layoutX="578.0" layoutY="126.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../developer/nzw.png" />
          </image>
       </ImageView>
-      <Label layoutX="124.0" layoutY="185.0" prefHeight="27.0" prefWidth="143.0" text="Mr.Nine Wai Yan" textFill="#fdf9f9" />
-      <Label layoutX="491.0" layoutY="185.0" prefHeight="27.0" prefWidth="143.0" text="Ms. Nwe Zar Win" textFill="#fdf9f9" />
-      <Label layoutX="301.0" layoutY="185.0" prefHeight="27.0" prefWidth="143.0" text="Mr.Min Thu Htun" textFill="#fdf9f9" />
-      <ImageView fitHeight="54.0" fitWidth="66.0" layoutX="343.0" layoutY="539.0" pickOnBounds="true" preserveRatio="true">
+
+      <Label alignment="CENTER" layoutX="70.0" layoutY="230.0" prefWidth="200.0" styleClass="name" text="Mr. Nine Wai Yan" />
+      <Label alignment="CENTER" layoutX="300.0" layoutY="230.0" prefWidth="200.0" styleClass="name" text="Mr. Min Thu Htun" />
+      <Label alignment="CENTER" layoutX="530.0" layoutY="230.0" prefWidth="200.0" styleClass="name" text="Ms. Nwe Zar Win" />
+      <Label alignment="CENTER" layoutX="70.0" layoutY="256.0" prefWidth="200.0" styleClass="role" text="GAME DEVELOPER" />
+      <Label alignment="CENTER" layoutX="300.0" layoutY="256.0" prefWidth="200.0" styleClass="role" text="GAME DEVELOPER" />
+      <Label alignment="CENTER" layoutX="530.0" layoutY="256.0" prefWidth="200.0" styleClass="role" text="GAME DEVELOPER" />
+
+      <Region layoutX="70.0" layoutY="312.0" prefHeight="196.0" prefWidth="660.0" styleClass="panel" />
+
+      <Label layoutX="92.0" layoutY="326.0" prefWidth="616.0" styleClass="credit" text="Developed for the JavaSE final project at Host Myanmar Institute (HMI)." wrapText="true" />
+      <Label layoutX="92.0" layoutY="354.0" prefWidth="616.0" styleClass="credit" text="Developers: Mr. Nine Wai Yan  ·  Mr. Min Thu Htun  ·  Ms. Nwe Zar Win" wrapText="true" />
+      <Label layoutX="92.0" layoutY="382.0" prefWidth="616.0" styleClass="credit" text="Music and sound: pixabay.com, youtube.com     Character art: from the internet" wrapText="true" />
+      <Label layoutX="92.0" layoutY="410.0" prefWidth="616.0" styleClass="credit" text="Credit: Almas Baimagambetov — youtube.com/@AlmasB0" wrapText="true" />
+      <Label layoutX="92.0" layoutY="438.0" prefWidth="616.0" styleClass="credit" text="Special thanks: Mr. Min Thu Kyaw, Mrs. Khaing Shwe Win, Mrs. Chit Hsu Hlaing, and the Galaxy Shooter team." wrapText="true" />
+
+      <ImageView fitHeight="34.0" fitWidth="42.0" layoutX="236.0" layoutY="536.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/logo/contact.png" />
          </image>
       </ImageView>
+      <Label layoutX="284.0" layoutY="540.0" prefWidth="360.0" styleClass="email" text="novastrikegamedevelopment@gmail.com" />
+
+      <Button layoutX="24.0" layoutY="542.0" mnemonicParsing="false" onAction="#processBack" prefHeight="38.0" prefWidth="110.0" styleClass="backDesign" text="Back" />
    </children>
 </AnchorPane>

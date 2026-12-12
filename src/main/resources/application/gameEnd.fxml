@@ -3,44 +3,23 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.Region?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="700.0" stylesheets="@gameEnd.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.GameEndController">
    <children>
-      <Label alignment="CENTER" layoutX="169.0" layoutY="14.0" prefHeight="67.0" prefWidth="341.0" stylesheets="@gameover_style.css" text="Nova Strike" textFill="WHITE">
-         <font>
-            <Font size="24.0" />
-         </font>
-      </Label>
-      <Button layoutX="575.0" layoutY="377.0" mnemonicParsing="false" onAction="#processStart" prefHeight="50.0" prefWidth="100.0" text="Start">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Button>
-      <Button layoutX="40.0" layoutY="377.0" mnemonicParsing="false" onAction="#processBack" prefHeight="50.0" prefWidth="100.0" text="Back">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Button>
-      <Label alignment="CENTER" layoutX="-20.0" layoutY="154.0" prefHeight="56.0" prefWidth="739.0" text="A child Dies Every 10 seconds From Malnutrition. " textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" layoutX="-82.0" layoutY="225.0" prefHeight="56.0" prefWidth="862.0" text="You are the Hero of Over 100 Children." textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" layoutX="-92.0" layoutY="288.0" prefHeight="56.0" prefWidth="862.0" text="Keep up Hero for Children." textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="22.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" layoutX="-30.0" layoutY="87.0" prefHeight="56.0" prefWidth="739.0" text="Peace, Love and Food are still needed for our Children" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="22.0" />
-         </font>
-      </Label>
+      <Region layoutX="0.0" layoutY="0.0" mouseTransparent="true" prefHeight="450.0" prefWidth="700.0" styleClass="scrim" />
+
+      <Label alignment="CENTER" layoutX="0.0" layoutY="24.0" prefHeight="46.0" prefWidth="700.0" styleClass="title" text="PEACE PREVAILS" />
+      <Label alignment="CENTER" layoutX="0.0" layoutY="70.0" prefWidth="700.0" styleClass="subtitle" text="THANK YOU, HERO" />
+
+      <Region layoutX="90.0" layoutY="116.0" prefHeight="196.0" prefWidth="520.0" styleClass="panel" />
+
+      <Label alignment="CENTER" layoutX="110.0" layoutY="136.0" prefWidth="480.0" styleClass="message" text="A child dies every 10 seconds from malnutrition." wrapText="true" />
+      <Label alignment="CENTER" layoutX="110.0" layoutY="176.0" prefWidth="480.0" styleClass="message" text="You are the hero of over 100 children." wrapText="true" />
+      <Label alignment="CENTER" layoutX="110.0" layoutY="216.0" prefWidth="480.0" styleClass="message" text="Peace, love and food are still needed." wrapText="true" />
+      <Label alignment="CENTER" layoutX="110.0" layoutY="256.0" prefWidth="480.0" styleClass="message" text="Keep going, hero — for the children." wrapText="true" />
+
+      <Button layoutX="40.0" layoutY="376.0" mnemonicParsing="false" onAction="#processBack" prefHeight="46.0" prefWidth="140.0" styleClass="other" text="Back" />
+      <Button layoutX="520.0" layoutY="376.0" mnemonicParsing="false" onAction="#processStart" prefHeight="46.0" prefWidth="140.0" styleClass="primary" text="Play Again" />
    </children>
 </AnchorPane>
